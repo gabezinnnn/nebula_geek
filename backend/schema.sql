@@ -1,0 +1,93 @@
+drop database if exists db_geekstore;
+create database db_geekstore;
+use db_geekstore;
+
+create table produtos(
+    id int primary key auto_increment not null,
+    nome varchar(100) not null,
+    categoria varchar(50) not null,
+    descricao text not null,
+    marca varchar(100) not null,
+    preco decimal(10,2) not null,
+    quantidade int not null,
+    imagem_url text not null,
+    data_lancamento date,
+    condicao varchar(10) not null,
+    destaque boolean default(false),
+    data_cadastro timestamp default(current_timestamp())
+);
+
+create table usuario(
+    id int primary key auto_increment not null,
+    email varchar(100) not null,
+    senha varchar(500) not null
+);
+
+insert into produtos(nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque) values
+(
+    'Action Figure Homem-Aranha',
+    'Action Figures',
+    'Figura colecionável do Homem-Aranha.',
+    'Marvel',
+    189.90,
+    15,
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWbYqqJZQuVvrfEcvahCfC3JP8KO2ra0tnpg9-tI08Dw&s=10',
+    '2025-06-15',
+    'Novo',
+    TRUE
+),
+(
+    'Miniatura Darth Vader',
+    'Miniaturas',
+    'Miniatura detalhada do personagem Darth Vader.',
+    'Star Wars',
+    129.90,
+    20,
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9PclTNETMAWzSr-BBP156_dH5kqjmzPDmKRyKG42uKw&s',
+    NULL,
+    'Novo',
+    TRUE
+),
+
+(
+    'Estátua Batman',
+    'Estátuas',
+    'Estátua colecionável do Batman.',
+    'DC Comics',
+    249.90,
+    8,
+    'data:image/jpeg;base64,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',
+    NULL,
+    'Novo',
+    TRUE
+),
+
+(
+    'Boneco Goku Super Saiyajin',
+    'Bonecos',
+    'Boneco colecionável do Goku Super Saiyajin.',
+    'Dragon Ball',
+    159.90,
+    12,
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpA8O0TqtcPhADbwTWDciFMTiWJFrsbioYR16ZRuVWZA&s=10',
+    NULL,
+    'Novo',
+    FALSE
+),
+
+(
+    'Edição Especial Naruto',
+    'Edições Especiais',
+    'Colecionável especial inspirado no personagem Naruto.',
+    'Naruto',
+    299.90,
+    5,
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZMx-qImb92KdMZXya5QsIIy-Ibl2rjEfy-KyC3DM1mA&s=10',
+    NULL,
+    'Novo',
+    TRUE
+);
+
+insert into usuario(email, senha) values
+('gabriel.oliveira@email.com', password("senha123")),
+('robson.bacchin@email.com', password("senha123"));

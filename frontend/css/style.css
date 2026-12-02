@@ -1,0 +1,141 @@
+.space-grotesk {
+    font-family: "Space Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+}
+
+.inter {
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 100;
+    font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    color: #e1c1fd;
+    background: #100817;
+    font-family: "Inter", sans-serif;
+}
+
+header {
+    background-color: #000002;
+    width: 100%;
+    height: 180px;
+    background: #0D0713;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 2px solid #A66BE0;
+}
+
+.banner {
+    width: 100%;
+    height: 100%;
+}
+
+.texto {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin: 20px;
+}
+
+.texto button {
+    height: 50px;
+    width: 110px;
+    background-color: #542477;
+    border: none;
+    border-radius: 10px;
+    color: #e1c1fd;
+}
+
+.texto button:hover {
+    cursor: pointer;
+    background-color: #29113D;
+}
+
+#mensagemVazia {
+    color: #cc91ff;
+    font-size: 15px;
+    margin-left: 20px;
+}
+
+footer {
+    background-color: #29113D;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+}
+
+dialog {
+    width: min(90%, 420px);
+    margin: auto;
+    padding: 25px;
+    border: none;
+    border-radius: 12px;
+    background-color: #100817;
+}
+
+dialog::backdrop {
+    background: #00000099;
+}
+
+dialog h1 {
+    margin-bottom: 20px;
+    color: #e1c1fd;
+}
+
+form label {
+    display: block;
+    margin: 14px 0 16px;
+    font-weight: bold;
+    color: #e1c1fd;
+}
+
+form input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #A66BE0;
+    border-radius: 6px;
+    font-size: 15px;
+    color: #e1c1fd;
+    background: #29113D;
+}
+
+form input::placeholder{
+    color: #e1c1fd;
+}
+
+#acoes {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+dialog form button{
+    background-color: #542477;
+    border: none;
+    border-radius: 10px;
+    color: #e1c1fd;
+    height: 50px;
+    width: 110px;
+}
+
+dialog form button{
+    cursor: pointer;
+    background-color: #29113D;
+}
