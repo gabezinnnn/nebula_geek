@@ -1,0 +1,281 @@
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: "Inter", sans-serif;
+    background: #100817;
+    color: #e1c1fd;
+}
+
+.space-grotesk{
+    font-family: "Space Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+}
+
+.inter{
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 100;
+    font-style: normal;
+}
+
+header{
+    background: #0D0713;
+    color: #e1c1fd;
+    padding: 20px 8%;
+    border-bottom: 4px solid #A66BE0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+header img{
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+header h1{
+    flex: 1;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+header button{
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    background: #542477;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+header button:hover{
+    background: #29113D;
+}
+
+main{
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+#acoes{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+#acoes h1{
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+button{
+    border: none;
+    border-radius: 6px;
+    padding: 10px 14px;
+    background: #542477;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover{
+    background: #29113D;
+}
+
+#acoes button{
+    border: 1px solid #A66BE0;
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+    background: #29113D;
+    border: 1px solid #542477;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+thead{
+    background: #0D0713;
+    color: #e1c1fd;
+}
+
+th{
+    padding: 13px 16px;
+    text-align: left;
+    font-size: 15px;
+}
+
+td{
+    padding: 12px 16px;
+    border-top: 1px solid #542477;
+    color: #bb9fd3;
+    font-size: 10px;
+}
+
+td:first-child{
+    width: 75%;
+}
+
+td:last-child{
+    width: 25%;
+}
+
+#mensagemVazia{
+    color: #bb9fd3;
+    text-align: center;
+}
+
+dialog{
+    width: min(90%, 500px);
+    max-height: 90%;
+    margin: auto;
+    padding: 25px;
+    border: 1px solid #A66BE0;
+    border-radius: 12px;
+    background: #29113D;
+    color: #e1c1fd;
+    overflow-y: auto;
+}
+
+dialog::backdrop{
+    background: #00000099;
+}
+
+dialog h2{
+    margin-bottom: 20px;
+}
+
+form label{
+    display: block;
+    margin: 14px 0 8px;
+    font-weight: bold;
+}
+
+form input{
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #A66BE0;
+    border-radius: 6px;
+    background: #100817;
+    color: #e1c1fd;
+    font-size: 15px;
+}
+
+form select{
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #A66BE0;
+    border-radius: 6px;
+    background: #100817;
+    color: #e1c1fd;
+    font-size: 15px;
+}
+
+form textarea{
+    width: 100%;
+    min-height: 90px;
+    padding: 11px;
+    border: 1px solid #A66BE0;
+    border-radius: 6px;
+    background: #100817;
+    color: #e1c1fd;
+    font-size: 15px;
+    resize: vertical;
+}
+
+form fieldset{
+    margin-top: 18px;
+    padding: 12px;
+    border: 1px solid #A66BE0;
+    border-radius: 6px;
+}
+
+form legend{
+    padding: 0 6px;
+    font-weight: bold;
+}
+
+form button{
+    margin: 20px 10px 0 0;
+}
+
+form button:hover{
+    background: #29113D;
+}
+
+#sairCadastro{
+    background: #542477;
+}
+
+#sairCadastro:hover{
+    background: #29113D;
+}
+
+.acoes{
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.btn-atualizar{
+    background: #542477;
+    margin-right: 8px;
+}
+
+.btn-atualizar:hover{
+    background: #29113D;
+}
+
+.btn-excluir{
+    background: #c0392b;
+}
+
+.btn-excluir:hover{
+    background: #922b21;
+}
+
+.condicao{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.condicao label{
+    display: inline;
+    margin: 0 15px 0 0;
+}
+
+.condicao input{
+    width: auto;
+}
+
+.destaque{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.destaque label{
+    margin: 0;
+}
+
+.destaque input{
+    width: auto;
+}

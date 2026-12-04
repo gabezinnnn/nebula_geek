@@ -1,4 +1,4 @@
-const api_url = 'http://localhost:300/'
+const api_url = 'http://localhost:3000'
 
 const btnLogin = document.getElementById('btnLogin')
 const modal = document.getElementById('modal')
@@ -18,7 +18,7 @@ form.addEventListener('submit', async (evento) => {
         senha: document.getElementById('senha').value.trim()
     }
     try {
-        const resp = await fetch(`${api_url}login`, {
+        const resp = await fetch(`${api_url}/login`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -27,9 +27,9 @@ form.addEventListener('submit', async (evento) => {
         })
 
         if (resp.ok) {
-            window.location.href = '../admin.html'
+            window.location.href = './admin.html'
         } else {
-            alert("Erro ao salvar disco. Verificar database")
+            alert("Não encontrado.")
         }
     } catch (erro) {
         console.error("deu erro ae: " + erro)
@@ -52,44 +52,62 @@ function criarCard(nome, categoria, descricao, marca, preco, quantidade, imagem,
     info.classList.add("info-miniatura")
 
     const nomeMiniatura = document.createElement("h3")
+    nomeMiniatura.classList.add("space-grotesk")
     nomeMiniatura.textContent = nome
 
     const categoriaMiniatura = document.createElement("p")
+    categoriaMiniatura.classList.add("inter")
     categoriaMiniatura.textContent = "Categoria: " + categoria
 
     const descricaoMiniatura = document.createElement("p")
+    descricaoMiniatura.classList.add("inter")
     descricaoMiniatura.textContent = "Descrição: " + descricao
 
     const marcaMiniatura = document.createElement("p")
+    marcaMiniatura.classList.add("inter")
     marcaMiniatura.textContent = "Marca: " + marca
 
     const precoMiniatura = document.createElement("p")
     precoMiniatura.textContent = "R$ " + preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
+    precoMiniatura.classList.add("inter")
+    precoMiniatura.classList.add("preco")
 
     const quantidadeMiniatura = document.createElement("p")
+    quantidadeMiniatura.classList.add("inter")
     quantidadeMiniatura.textContent = "Quantidade: " + quantidade
 
-    const dataMiniatura = null
+    let dataMiniatura = null
 
     if (data) {
         dataMiniatura = document.createElement("p")
-        dataMiniatura.textContent = "Data de Lançamento: " + data.toLocaleString("pt-BR", { dateStyle: short })
+        const dataFormatada = new Date(data).toLocaleDateString("pt-BR")
+        dataMiniatura.classList.add("inter")
+        dataMiniatura.textContent = "Data de Lançamento: " + dataFormatada
     }
 
     const condicaoMiniatura = document.createElement("p")
+    condicaoMiniatura.classList.add("inter")
     condicaoMiniatura.textContent = "Condição da peça: " + condicao
 
-    info.append(nomeMiniatura, categoriaMiniatura, descricaoMiniatura, marcaMiniatura,
-        precoMiniatura, quantidadeMiniatura, dataMiniatura, condicaoMiniatura
-    )
+    if (dataMiniatura) {
+        info.append(
+            nomeMiniatura, categoriaMiniatura, descricaoMiniatura, marcaMiniatura,
+            quantidadeMiniatura, dataMiniatura, condicaoMiniatura, precoMiniatura
+        )
+    } else {
+        info.append(
+            nomeMiniatura, categoriaMiniatura, descricaoMiniatura, marcaMiniatura,
+            quantidadeMiniatura, condicaoMiniatura, precoMiniatura
+        )
+    }
     card.append(capa, info)
     listar.append(card)
 }
 
 async function listarProdutos() {
     try {
-        const resposta = await fetch(`${api_url}ler`)
-        const produtos = resposta.json()
+        const resposta = await fetch(`${api_url}/ler`)
+        const produtos = await resposta.json()
 
         listar.innerHTML = ""
 
