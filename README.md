@@ -31,8 +31,8 @@ O Nébula Geek é um site de uma loja de produtos geek, como action figures, min
 
 5. Abra o arquivo `frontend/index.html` no navegador para acessar o site.
 
-## Observação
-O servidor utiliza a porta 3000 e espera encontrar o banco de dados `db_geekstore` no MySQL, com usuário `root` e senha vazia, conforme a configuração atual do projeto.
+## Participantes:
 
-## Autor
-Projeto Nébula Geek.
+Gabriel Pereira de Oliveira;
+
+Kamilly Vitória Ferreira Silvério.
